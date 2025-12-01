@@ -119,6 +119,10 @@ LPSet kan nå agere på vegne av sluttbrukeren via systembrukeren (med de rettig
 
 ### 5. Autentiser mot oppgjørsrapporter-APIet med systembruker
 
+> [!INFO]
+> Se også [Altinns dokumentasjon](https://docs.altinn.studio/nb/authorization/guides/system-vendor/system-user/usetoken/)
+> for info om "hvordan systembruker brukes etter at den er opprettet".
+
 Dette gjøres hver gang man vil gjøre kall mot Navs oppgjørsrapporter-API.  Hvis man allerede har et gyldig
 systembrukertoken for sluttbrukeren man handler på vegne av, kan man bruke dette helt til det utløper.
 
