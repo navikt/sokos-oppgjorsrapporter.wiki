@@ -64,23 +64,23 @@ autentisere seg.  Se API-dokumentasjonen til Altinn
 [her](https://docs.altinn.studio/nb/api/authentication/spec/#/SystemRegister/post_systemregister_vendor).
 
 I POST-requesten spesifiserer man hvilke rettigheter det skal være mulig å gi til systembrukere knyttet til systemet.
-For Nav sitt oppgjørsrapporter-API så spesifiserer man i `"rights"` ressursene
-* `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` (Oppgjørsrapporter av typen "refusjon arbeidsgiver", tidligere kjent som "K27")
-* TODO: Definere Altinn-ressurs for "trekkhendelser", tidligere kjent som "T12"
-* TODO: Definere Altinn-ressurs for "trekkoppgjør kreditor", tidligere kjent som "T14"
-* TODO: Definere Altinn-ressurs(er?) for oppgjørsrapporter-APIets interaksjon med dialogporten
+For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vha `"accessPackages"`:
+* `lonn-personopplysninger-saerlig-kategori` - for tilgang til bl.a. følgende ressurser
+  * `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` (Oppgjørsrapporter av typen "refusjon arbeidsgiver",
+    tidligere kjent som "K27")
+* TODO: Definere tilgangspakke og Altinn-ressurs for "trekkhendelser", tidligere kjent som "T12"
+* TODO: Definere tilgangspakke og Altinn-ressurs for "trekkoppgjør kreditor", tidligere kjent som "T14"
+* TODO: Definere tilgangspakke og Altinn-ressurs(er?) for oppgjørsrapporter-APIets interaksjon med dialogporten
 
-... og nødvendige tilgangspakker i `"accessPackages"`.
-
-> [!TIP]
-> Ressursen `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` ligger i tilgangspakken
-> `lonn-personopplysninger-saerlig-kategori`, men fordi Digdir (per 24.10.25) ikke har implementert arv av
-> tilgangspakke-tilganger fra hovedenhet til underenhet, så må man fortsatt spesifisere enkeltressurser dersom man
-> ønsker å sette opp systembrukere på hovedenheter, for så å kunne bruke systembrukeren til å hente oppgjørsrapporter
-> for underenheter (selv om oppgjørsrapporter vanligvis sendes til hovedenhet).
+> [!INFO]
+> Digdir skal pr. 7/12 2025 ([kilde]
+> (https://offentlig-paas-no.slack.com/archives/C068V9FJQTD/p1765100712502559?thread_ts=1764934045.226669&cid=C068V9FJQTD))
+> ha fått støtte for arv av tilgangspakke-tilganger fra hovedenhet til underenheter.
 > 
-> Når Digdir etterhvert får implementert slik arv av tilgangspakke-tilganger, vil det være tilstrekkelig å kun
-> spesifisere de relevante tilgangspakkene.
+> Dette betyr at det ikke lenger skal være nødvendig å spesifisere tilganger til enkelt-ressurser i `"rights"`-delen av
+> requesten (såfremt man lager systembrukeren på hovedenhet, slik vi anbefaler).
+> 
+> Vi anbefaler derfra nå at man kun bruker `"accessPackages"` for å spesifisere tilganger.
 
 Se [her](https://github.com/navikt/sokos-oppgjorsrapporter/blob/main/kataloger/liksom-lps/altinn/systemregister/registrer%20nytt%20system.bru)
 for eksempel på hvordan en "registrer nytt system"-request (for "LiksomSys", Navs test-LPS) kan se ut.
