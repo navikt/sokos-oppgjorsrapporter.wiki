@@ -72,7 +72,7 @@ For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vh
 * TODO: Definere tilgangspakke og Altinn-ressurs for "trekkoppgjør kreditor", tidligere kjent som "T14"
 * TODO: Definere tilgangspakke og Altinn-ressurs(er?) for oppgjørsrapporter-APIets interaksjon med dialogporten
 
-> [!INFO]
+> [!NOTE]
 > Digdir skal pr. 7/12 2025 ([kilde]
 > (https://offentlig-paas-no.slack.com/archives/C068V9FJQTD/p1765100712502559?thread_ts=1764934045.226669&cid=C068V9FJQTD))
 > ha fått støtte for arv av tilgangspakke-tilganger fra hovedenhet til underenheter.
@@ -119,7 +119,7 @@ LPSet kan nå agere på vegne av sluttbrukeren via systembrukeren (med de rettig
 
 ### 5. Autentiser mot oppgjørsrapporter-APIet med systembruker
 
-> [!INFO]
+> [!NOTE]
 > Se også [Altinns dokumentasjon](https://docs.altinn.studio/nb/authorization/guides/system-vendor/system-user/usetoken/)
 > for info om "hvordan systembruker brukes etter at den er opprettet".
 
