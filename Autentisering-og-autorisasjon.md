@@ -64,23 +64,27 @@ autentisere seg.  Se API-dokumentasjonen til Altinn
 [her](https://docs.altinn.studio/nb/api/authentication/spec/#/SystemRegister/post_systemregister_vendor).
 
 I POST-requesten spesifiserer man hvilke rettigheter det skal være mulig å gi til systembrukere knyttet til systemet.
-For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vha `"accessPackages"`:
+For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vha `"accessPackages"` for rapporttyper
+som er knyttet til en eller flere tilgangspakker:
 * `lonn-personopplysninger-saerlig-kategori` - for tilgang til bl.a. følgende ressurser
-  * `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` (Oppgjørsrapporter av typen "refusjon arbeidsgiver",
+  * `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav",
     tidligere kjent som "K27")
-* TODO: Definere tilgangspakke og Altinn-ressurs for "trekkhendelser", tidligere kjent som "T12"
-* TODO: Definere tilgangspakke og Altinn-ressurs for "trekkoppgjør kreditor", tidligere kjent som "T14"
-* TODO: Definere tilgangspakke og Altinn-ressurs(er?) for oppgjørsrapporter-APIets interaksjon med dialogporten
+
+For rapporttyper som ikke er knyttet til noen passende tilgangspakker, kan man spesifisere tilgang direkte til
+ressurser vha `"rights"`: 
+* `nav_utbetaling_oppgjorsrapport-trekkoppgjor` ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
+* `nav_utbetaling_oppgjorsrapport-trekkhendelser` ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
 
 > [!NOTE]
 > Digdir skal pr. 7/12 2025 ([kilde]
 > (https://offentlig-paas-no.slack.com/archives/C068V9FJQTD/p1765100712502559?thread_ts=1764934045.226669&cid=C068V9FJQTD))
 > ha fått støtte for arv av tilgangspakke-tilganger fra hovedenhet til underenheter.
 > 
-> Dette betyr at det ikke lenger skal være nødvendig å spesifisere tilganger til enkelt-ressurser i `"rights"`-delen av
+> Dette betyr at dersom systembrukeren du lager kun skal brukes med rapporttyper som har en passende tilgangspakke,
+> skal det ikke lenger være nødvendig å spesifisere tilganger til enkelt-ressurser i `"rights"`-delen av
 > requesten (såfremt man lager systembrukeren på hovedenhet, slik vi anbefaler).
 > 
-> Vi anbefaler derfra nå at man kun bruker `"accessPackages"` for å spesifisere tilganger.
+> Vi anbefaler derfra nå at man fortrinnsvis bruker `"accessPackages"` for å spesifisere tilganger.
 
 Se [her](https://github.com/navikt/sokos-oppgjorsrapporter/blob/main/kataloger/liksom-lps/altinn/systemregister/registrer%20nytt%20system.bru)
 for eksempel på hvordan en "registrer nytt system"-request (for "LiksomSys", Navs test-LPS) kan se ut.
