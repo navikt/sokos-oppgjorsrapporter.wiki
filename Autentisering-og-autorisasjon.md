@@ -76,8 +76,8 @@ ressurser vha `"rights"`:
 * [`nav_utbetaling_oppgjorsrapport-trekkhendelser`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkhendelser) ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
 
 > [!NOTE]
-> Digdir skal pr. 7/12 2025 ([kilde]
-> (https://offentlig-paas-no.slack.com/archives/C068V9FJQTD/p1765100712502559?thread_ts=1764934045.226669&cid=C068V9FJQTD))
+> Digdir skal pr. 7/12 2025
+> ([kilde](https://offentlig-paas-no.slack.com/archives/C068V9FJQTD/p1765100712502559?thread_ts=1764934045.226669&cid=C068V9FJQTD))
 > ha fått støtte for arv av tilgangspakke-tilganger fra hovedenhet til underenheter.
 > 
 > Dette betyr at dersom systembrukeren du lager kun skal brukes med rapporttyper som har en passende tilgangspakke,
