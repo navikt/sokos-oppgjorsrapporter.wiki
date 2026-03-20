@@ -67,13 +67,13 @@ I POST-requesten spesifiserer man hvilke rettigheter det skal være mulig å gi 
 For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vha `"accessPackages"` for rapporttyper
 som er knyttet til en eller flere tilgangspakker:
 * `lonn-personopplysninger-saerlig-kategori` - for tilgang til bl.a. følgende ressurser
-  * `nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver` ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav",
+  * [`nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver) ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav",
     tidligere kjent som "K27")
 
 For rapporttyper som ikke er knyttet til noen passende tilgangspakker, kan man spesifisere tilgang direkte til
 ressurser vha `"rights"`: 
-* `nav_utbetaling_oppgjorsrapport-trekkoppgjor` ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
-* `nav_utbetaling_oppgjorsrapport-trekkhendelser` ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
+* [`nav_utbetaling_oppgjorsrapport-trekkoppgjor`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkoppgjor) ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
+* [`nav_utbetaling_oppgjorsrapport-trekkhendelser`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkhendelser) ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
 
 > [!NOTE]
 > Digdir skal pr. 7/12 2025 ([kilde]
