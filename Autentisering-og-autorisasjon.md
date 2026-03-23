@@ -66,14 +66,27 @@ autentisere seg.  Se API-dokumentasjonen til Altinn
 I POST-requesten spesifiserer man hvilke rettigheter det skal være mulig å gi til systembrukere knyttet til systemet.
 For Nav sitt oppgjørsrapporter-API så spesifiserer man fortrinnsvis tilgang vha `"accessPackages"` for rapporttyper
 som er knyttet til en eller flere tilgangspakker:
-* `lonn-personopplysninger-saerlig-kategori` - for tilgang til bl.a. følgende ressurser
-  * [`nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver) ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav",
-    tidligere kjent som "K27")
+* [`lonn-personopplysninger-saerlig-kategori`](https://tjenesteoversikten.no/package/7c6d02b0-e0e9-45d6-b357-f2e929995475)
+  for tilgang til bl.a. følgende ressurser
+  * [`nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver)
+    ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav", tidligere kjent som "K27")
+* [`regnskapsforer-uten-signeringsrettighet`](https://tjenesteoversikten.no/package/a5f7f72a-9b89-445d-85bb-06f678a3d4d1),
+  [`regnskapsforer-med-signeringsrettighet`](https://tjenesteoversikten.no/package/955d5779-3e2b-4098-b11d-0431dc41ddbe),
+  eller [`regnskapsforer-lonn`](https://tjenesteoversikten.no/package/43becc6a-8c6c-4e9e-bb2f-08fe588ada21) for
+  tilgang til bl.a. følgende ressurser:
+  * [`nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver)
+    ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav", tidligere kjent som "K27")
+  * [`nav_utbetaling_oppgjorsrapport-trekkoppgjor`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkoppgjor)
+    ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
 
-For rapporttyper som ikke er knyttet til noen passende tilgangspakker, kan man spesifisere tilgang direkte til
-ressurser vha `"rights"`: 
-* [`nav_utbetaling_oppgjorsrapport-trekkoppgjor`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkoppgjor) ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
-* [`nav_utbetaling_oppgjorsrapport-trekkhendelser`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkhendelser) ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
+For evt. rapporttyper man ikke finner noen passende tilgangspakke å gi rettigheter via, kan man spesifisere tilgang
+direkte til ressurser vha `"rights"`: 
+* [`nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-refusjon-arbeidsgiver)
+  ("Oppgjørsrapport arbeidsgiver - refusjoner fra Nav", tidligere kjent som "K27")
+* [`nav_utbetaling_oppgjorsrapport-trekkoppgjor`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkoppgjor)
+  ("Trekkoppgjør fra Nav", tidligere kjent som "T14")
+* [`nav_utbetaling_oppgjorsrapport-trekkhendelser`](https://tjenesteoversikten.no/resource/nav_utbetaling_oppgjorsrapport-trekkhendelser)
+  ("Trekkhendelser - tilbakemelding fra Nav", tidligere kjent som "T12")
 
 > [!NOTE]
 > Digdir skal pr. 7/12 2025
