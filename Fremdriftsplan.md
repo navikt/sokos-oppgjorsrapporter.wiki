@@ -1,3 +1,13 @@
+> [!NOTE]
+> Opprinnelig hadde Altinn annonsert at tjenestene som Navs gamle oppgjørsrapport-løsning bruker for å sende ut
+> oppgjørsrapporter, ikke ville kunne ta imot meldinger etter 31. mai 2026.
+> Den 16. april 2026 kom det [kontrabeskjed](https://nav-it.slack.com/archives/C08KWH7CSTW/p1776321364316749) som bl.a.
+> omfatter en av oppgjørsrapport-tjenestene:
+> 
+> **Oppgjørsrapport arbeidsgiver - refusjoner fra Nav (tidligere kalt K27)** vil få utvidet perioden med
+> parallell-drift, slik at gammel løsning kommer til å sende ut den typen oppgjørsrapporter frem til og med
+> **15. juni 2026 kl. 12.00**.
+
 ```mermaid
 gantt
     title Flytte Navs Oppgjørsrapporter fra Altinn 2 -> 3
@@ -5,10 +15,12 @@ gantt
     section Dagens Altinn 2-baserte løsning
         Kjører as-is                                                                         : 01.08.2025, until t12switch
         Sending av rapport-grunnlag for T12 flyttes til ny løsning (dato ikke bestemt)       : milestone, t12switch, 01.05.2026, 0d
-        Kjører as-is, men uten T12                                                           : after t12switch, 31.05.2026
-        Slutter å virke når Altinn 2 "Correspondence"-APIet skrur av mottak av nye meldinger : milestone, nomorealtinn2, 31.05.2026, 2d
+        Kjører as-is, kun K27 og T14                                                         : after t12switch, until t14stop
+        Altinn 2-tjenestene for mottak av T14 og T12 skrus av                                : milestone, t14stop, 31.05.2026, 2d
+        Kjører as-is, kun K27                                                                : after t14stop, until nomorealtinn2
+        Kan ikke motta nye oppgjørsrapporter fordi Altinn 2 "Correspondence"-APIet skrus av  : milestone, nomorealtinn2, 15.06.2026, 2d
     section Parallell-drift av ny og gammel løsning
-        Begge løsninger genererer rapporter, men kun gammel sender melding til Altinn        : after pilotstart, until prodstart
+        Begge løsninger genererer rapporter, men kun gammel sender melding til Altinn        : done, after pilotstart, until prodstart
         Begge løsninger genererer og varsler om rapporter                                    : after prodstart, until nomorealtinn2
     section Ny Altinn 3-basert løsning
         Definere API                                                                         : done, 01.08.2025, until devapilive
@@ -16,9 +28,9 @@ gantt
         API live i dev                                                                       : done, milestone, devapilive, 17.12.2025, 0d
         API tilgjengelig for testing i dev                                                   : after devapilive, 01.08.2026
         Start pilot-produksjon                                                               : done, milestone, pilotstart, 26.02.2026, 0d
-        Pilot-produksjon - genererer ref-arbg, kun pilot-deltakere får varsel i Altinn       : pilot, after pilotstart, until prodstart
-        Pilot-produksjon - genererer trekk-kred, kun pilot-deltakere får varsel i Altinn     : 19.03.2026, until prodstart
-        Start ordinær produksjon                                                             : milestone, prodstart, 23.03.2026, 0d
+        Pilot-produksjon - genererer ref-arbg, kun pilot-deltakere får varsel i Altinn       : done, pilot, after pilotstart, until prodstart
+        Pilot-produksjon - genererer trekk-kred, kun pilot-deltakere får varsel i Altinn     : done, 19.03.2026, until prodstart
+        Start ordinær produksjon                                                             : done, milestone, prodstart, 23.03.2026, 0d
         API tilgjengelig i produksjon                                                        : after prodstart, 01.08.2026
         Produksjon for ref-arbg + trekk-kred                                                 : after prodstart, until t12switch
         Flytter T12 fra gammel løsning til trekk-hend i ny løsning (dato ikke bestemt)       : milestone, after t12switch, 0d
