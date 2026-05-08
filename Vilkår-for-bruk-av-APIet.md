@@ -1,5 +1,3 @@
-# Vilkår for bruk av APIet
-
 Dokumentet under regulerer bruk av Navs API for oppgjørsrapporter.  Ved å bruke APIet samtykker man til å følge disse vilkårene.
 
 Hvis man ikke aksepterer disse vilkårene, må man avstå fra å bruke APIet.  I så fall vil kun være mulig å bruke frontend-løsningene på nav.no og Altinn for tjenestene som APIet leverer.
