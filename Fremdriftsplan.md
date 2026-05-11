@@ -14,7 +14,7 @@ gantt
     dateFormat DD.MM.YYYY
     section Dagens Altinn 2-baserte løsning
         Kjører as-is                                                                         : 01.08.2025, until t12switch
-        Sending av rapport-grunnlag for T12 flyttes til ny løsning (dato ikke bestemt)       : milestone, t12switch, 01.05.2026, 0d
+        Sending av rapport-grunnlag for T12 flyttes til ny løsning (dato er nå bestemt)      : milestone, t12switch, 18.05.2026, 0d
         Kjører as-is, kun K27 og T14                                                         : after t12switch, until t14stop
         Altinn 2-tjenestene for mottak av T14 og T12 skrus av                                : milestone, t14stop, 31.05.2026, 2d
         Kjører as-is, kun K27                                                                : after t14stop, until nomorealtinn2
@@ -33,15 +33,16 @@ gantt
         Start ordinær produksjon                                                             : done, milestone, prodstart, 23.03.2026, 0d
         API tilgjengelig i produksjon                                                        : after prodstart, 01.08.2026
         Produksjon for ref-arbg + trekk-kred                                                 : after prodstart, until t12switch
-        Flytter T12 fra gammel løsning til trekk-hend i ny løsning (dato ikke bestemt)       : milestone, after t12switch, 0d
+        Flytter T12 fra gammel løsning til trekk-hend i ny løsning (dato er nå bestemt)      : milestone, after t12switch, 0d
         Full produksjon for alle rapport-typer                                               : after t12switch, 01.08.2026
 ```
 
-Vi har i første omgang jobbet med å få på plass "Oppgjørsrapport arbeidsgiver - refusjoner fra Nav" (tidligere kjent
+Det ble i første omgang jobbet med å få på plass "Oppgjørsrapport arbeidsgiver - refusjoner fra Nav" (tidligere kjent
 som "K27") og "Trekkoppgjør fra Nav" (tidligere kjent som "T14").
 
-Når disse er i produksjon (parallelt med gammel løsning, se lenger ned) vil vi også legge til støtte for
-oppgjørsrapportene "Trekkhendelser - tilbakemelding fra Nav" (tidligere kjent som "T12").
+Etter at disse er satt i produksjon (parallelt med gammel løsning, se lenger ned), har det også blitt jobbet med å få
+lagt til støtte for oppgjørsrapportene "Trekkhendelser - tilbakemelding fra Nav" (tidligere kjent som "T12").  Det er
+nå besluttet at "Trekkhendelser"-rapportene vil bli flyttet fra gammelt til nytt system på mandag 18. mai 2026.
 
 ### Lansering for test
 
