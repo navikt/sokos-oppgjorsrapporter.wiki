@@ -1,5 +1,3 @@
-# CSV-format
-
 CSV-filen tilsvarer det som tidligere ble levert i henholdsvis K27-, T14- og T12-filene,
 og har samme feltstruktur som disse. Feltseparator er semikolon (`;`), og tegnsettet er
 **ISO-8859-1**. Eventuelle tegn som ikke lar seg representere i **ISO-8859-1** vil bli til `?`.
