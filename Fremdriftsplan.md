@@ -12,28 +12,29 @@
 gantt
     title Flytte Navs Oppgjørsrapporter fra Altinn 2 -> 3
     dateFormat DD.MM.YYYY
+    todayMarker off
     section Dagens Altinn 2-baserte løsning
-        Kjører as-is                                                                         : 01.08.2025, until t12switch
-        Sending av rapport-grunnlag for T12 flyttes til ny løsning (dato er nå bestemt)      : milestone, t12switch, 18.05.2026, 0d
-        Kjører as-is, kun K27 og T14                                                         : after t12switch, until t14stop
-        Altinn 2-tjenestene for mottak av T14 og T12 skrus av                                : milestone, t14stop, 31.05.2026, 2d
-        Kjører as-is, kun K27                                                                : after t14stop, until nomorealtinn2
-        Kan ikke motta nye oppgjørsrapporter fordi Altinn 2 "Correspondence"-APIet skrus av  : milestone, nomorealtinn2, 15.06.2026, 2d
+        Kjører as-is                                                                         : done, 01.08.2025, until t12switch
+        Sending av rapport-grunnlag for T12 flyttes til ny løsning (2026-05-18)              : done, milestone, t12switch, 18.05.2026, 0d
+        Kjører as-is, kun K27 og T14                                                         : done, after t12switch, until t14stop
+        Altinn 2-tjenestene for mottak av T14 og T12 skrus av (2026-05-31)                   : done, milestone, t14stop, 31.05.2026, 2d
+        Kjører as-is, kun K27                                                                : done, after t14stop, until nomorealtinn2
+        Kan ikke motta nye oppgjørsrapporter fordi Altinn 2 "Correspondence"-APIet skrus av (2026-06-15)  : done, milestone, nomorealtinn2, 15.06.2026, 2d
     section Parallell-drift av ny og gammel løsning
         Begge løsninger genererer rapporter, men kun gammel sender melding til Altinn        : done, after pilotstart, until prodstart
-        Begge løsninger genererer og varsler om rapporter                                    : after prodstart, until nomorealtinn2
+        Begge løsninger genererer og varsler om rapporter                                    : done, after prodstart, until nomorealtinn2
     section Ny Altinn 3-basert løsning
         Definere API                                                                         : done, 01.08.2025, until devapilive
-        API-dok og fremdriftsplan annonsert                                                  : done, milestone, 28.11.2025, 0d
-        API live i dev                                                                       : done, milestone, devapilive, 17.12.2025, 0d
+        API-dok og fremdriftsplan annonsert (2025-11-28)                                     : done, milestone, 28.11.2025, 0d
+        API live i dev (2025-12-17)                                                          : done, milestone, devapilive, 17.12.2025, 0d
         API tilgjengelig for testing i dev                                                   : after devapilive, 01.08.2026
-        Start pilot-produksjon                                                               : done, milestone, pilotstart, 26.02.2026, 0d
+        Start pilot-produksjon (2026-02-26)                                                  : done, milestone, pilotstart, 26.02.2026, 0d
         Pilot-produksjon - genererer ref-arbg, kun pilot-deltakere får varsel i Altinn       : done, pilot, after pilotstart, until prodstart
         Pilot-produksjon - genererer trekk-kred, kun pilot-deltakere får varsel i Altinn     : done, 19.03.2026, until prodstart
-        Start ordinær produksjon                                                             : done, milestone, prodstart, 23.03.2026, 0d
+        Start ordinær produksjon (2026-03-23)                                                : done, milestone, prodstart, 23.03.2026, 0d
         API tilgjengelig i produksjon                                                        : after prodstart, 01.08.2026
-        Produksjon for ref-arbg + trekk-kred                                                 : after prodstart, until t12switch
-        Flytter T12 fra gammel løsning til trekk-hend i ny løsning (dato er nå bestemt)      : milestone, after t12switch, 0d
+        Produksjon for kun ref-arbg + trekk-kred                                             : done, after prodstart, until t12switch
+        Flytter T12 fra gammel løsning til trekk-hend i ny løsning (2026-05-18)              : done, milestone, after t12switch, 0d
         Full produksjon for alle rapport-typer                                               : after t12switch, 01.08.2026
 ```
 
@@ -60,21 +61,21 @@ eller til [nav.ur.og.os@nav.no](mailto:nav.ur.og.os@nav.no).
 ### Pilot-produksjon
 
 For "Oppgjørsrapport arbeidsgiver - refusjoner fra Nav" startet pilot-produksjon på ny løsning fra 26. februar 2026.
-Fra 19. mars omfattes også "Trekkoppgjør fra Nav" av piloten.
+Fra 19. mars ble også "Trekkoppgjør fra Nav" med i piloten.
 
-I perioden med pilot-produksjon genererer den nye løsningen rapporter for alle virksomheter, men sender kun varsel til
+I perioden med pilot-produksjon genererte den nye løsningen rapporter for alle virksomheter, men sendte kun varsel til
 Altinn for de virksomhetene som deltar i piloten.
 
-Gammel løsning fortsetter å kjøre som før, slik at pilot-deltakerne vil få to varsler om "samme" rapport i Altinn.
+Gammel løsning fortsatte å kjøre som før, slik at pilot-deltakerne fikk to varsler om "samme" rapport i Altinn.
 
-Perioden med pilot-produksjon vil avsluttes 23. mars 2026.
+Perioden med pilot-produksjon ble avsluttet 23. mars 2026.
 
 ### Full produksjon
 
-Etter perioden med pilot-produksjon (altså fra 23. mars 2026), går den nye løsningen i produksjon.
+Etter perioden med pilot-produksjon (altså fra 23. mars 2026), gikk den nye løsningen i produksjon.
 
-Ved start av produksjonsperioden vil ikke ny løsning ha støtte for å kunne generere oppgjørsrapporter av typen
-"Trekkhendelser - tilbakemelding fra Nav" (tidligere kjent som "T12").  Støtte for dette vil bli laget før den gamle
+Ved start av produksjonsperioden hadde ikke ny løsning støtte for å kunne generere oppgjørsrapporter av typen
+"Trekkhendelser - tilbakemelding fra Nav" (tidligere kjent som "T12").  Støtte for dette ble så laget før den gamle
 løsningen slutter å virke (altså før 31. mai 2026).
 
 > [!IMPORTANT]
